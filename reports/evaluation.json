@@ -1,0 +1,517 @@
+{
+  "configuration": {
+    "min_score": 3.0,
+    "min_coverage": 0.4,
+    "min_margin": 0.3,
+    "top_k": 3
+  },
+  "metrics": {
+    "answer_exact_match": 0.846154,
+    "grounded_exact_match": 0.846154,
+    "retrieval_recall_at_3": 0.923077,
+    "refusal_accuracy": 0.8,
+    "false_refusal_rate": 0.153846,
+    "coverage": 0.666667,
+    "selective_accuracy": 0.916667,
+    "overall_accuracy": 0.833333
+  },
+  "counts": {
+    "answerable": 13,
+    "unanswerable": 5,
+    "answered": 12,
+    "total": 18
+  },
+  "by_category": {
+    "direct": {
+      "count": 10,
+      "correct": 10,
+      "accuracy": 1.0
+    },
+    "paraphrase": {
+      "count": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    },
+    "lexical-gap": {
+      "count": 1,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "unanswerable": {
+      "count": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "near-domain-unanswerable": {
+      "count": 2,
+      "correct": 1,
+      "accuracy": 0.5
+    }
+  },
+  "cases": [
+    {
+      "question_id": "Q01",
+      "query": "How many vacation days do employees receive?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P01",
+      "expected_answer": "Employees receive 15 vacation days per year.",
+      "answer": "Employees receive 15 vacation days per year.",
+      "source_doc": "P01",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P01",
+          "score": 6.539777,
+          "coverage": 1.0
+        },
+        {
+          "doc_id": "P02",
+          "score": 3.05927,
+          "coverage": 0.75
+        },
+        {
+          "doc_id": "P04",
+          "score": 1.656749,
+          "coverage": 0.5
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q02",
+      "query": "What is the paid sick leave allowance?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P02",
+      "expected_answer": "Employees receive 8 paid sick days per calendar year.",
+      "answer": "Employees receive 8 paid sick days per calendar year.",
+      "source_doc": "P02",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P02",
+          "score": 8.211846,
+          "coverage": 1.0
+        },
+        {
+          "doc_id": "P01",
+          "score": 3.002563,
+          "coverage": 0.5
+        },
+        {
+          "doc_id": "P05",
+          "score": 2.549796,
+          "coverage": 0.25
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q03",
+      "query": "What is the expense claim filing deadline?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P03",
+      "expected_answer": "Submit expense claims within 30 calendar days of purchase.",
+      "answer": "Submit expense claims within 30 calendar days of purchase.",
+      "source_doc": "P03",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P03",
+          "score": 9.230189,
+          "coverage": 1.0
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q04",
+      "query": "How often should hybrid employees attend the office?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P04",
+      "expected_answer": "Hybrid employees must attend the office two days per week.",
+      "answer": "Hybrid employees must attend the office two days per week.",
+      "source_doc": "P04",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P04",
+          "score": 9.243733,
+          "coverage": 0.8
+        },
+        {
+          "doc_id": "P01",
+          "score": 1.160341,
+          "coverage": 0.2
+        },
+        {
+          "doc_id": "P02",
+          "score": 1.111151,
+          "coverage": 0.2
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q05",
+      "query": "What is the professional development budget for training courses?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P05",
+      "expected_answer": "The annual professional-development allowance is $600.",
+      "answer": "The annual professional-development allowance is $600.",
+      "source_doc": "P05",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P05",
+          "score": 12.270586,
+          "coverage": 1.0
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q06",
+      "query": "Where should I report a suspicious phishing email?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P06",
+      "expected_answer": "Report suspected phishing to the IT service desk immediately.",
+      "answer": "Report suspected phishing to the IT service desk immediately.",
+      "source_doc": "P06",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P06",
+          "score": 9.303903,
+          "coverage": 1.0
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q07",
+      "query": "When does new employee orientation begin?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P07",
+      "expected_answer": "Orientation begins at 9:30 a.m. on the first working day.",
+      "answer": "Orientation begins at 9:30 a.m. on the first working day.",
+      "source_doc": "P07",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P07",
+          "score": 7.984025,
+          "coverage": 0.75
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q08",
+      "query": "How much does the transit subsidy reimburse?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P08",
+      "expected_answer": "The monthly transit benefit reimburses up to $80.",
+      "answer": "The monthly transit benefit reimburses up to $80.",
+      "source_doc": "P08",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P08",
+          "score": 5.07909,
+          "coverage": 0.666667
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q09",
+      "query": "When do I return my company laptop on departure?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P09",
+      "expected_answer": "Return loaned equipment to IT within five working days of departure.",
+      "answer": "Return loaned equipment to IT within five working days of departure.",
+      "source_doc": "P09",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P09",
+          "score": 9.91733,
+          "coverage": 1.0
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q10",
+      "query": "How far ahead can meeting rooms be reserved?",
+      "category": "direct",
+      "answerable": true,
+      "expected_doc": "P10",
+      "expected_answer": "Reserve meeting rooms no more than 14 days in advance.",
+      "answer": "Reserve meeting rooms no more than 14 days in advance.",
+      "source_doc": "P10",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P10",
+          "score": 5.043806,
+          "coverage": 0.4
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q11",
+      "query": "How much time do I have to file purchase receipts?",
+      "category": "paraphrase",
+      "answerable": true,
+      "expected_doc": "P03",
+      "expected_answer": "Submit expense claims within 30 calendar days of purchase.",
+      "answer": "Submit expense claims within 30 calendar days of purchase.",
+      "source_doc": "P03",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P03",
+          "score": 4.803845,
+          "coverage": 0.5
+        },
+        {
+          "doc_id": "P01",
+          "score": 2.018891,
+          "coverage": 0.25
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": true,
+      "answer_exact": true
+    },
+    {
+      "question_id": "Q12",
+      "query": "What is the allowance for buses and commuting?",
+      "category": "paraphrase",
+      "answerable": true,
+      "expected_doc": "P08",
+      "expected_answer": "The monthly transit benefit reimburses up to $80.",
+      "answer": null,
+      "source_doc": null,
+      "abstained": true,
+      "reason": "insufficient lexical evidence",
+      "hits": [
+        {
+          "doc_id": "P08",
+          "score": 2.966683,
+          "coverage": 0.333333
+        },
+        {
+          "doc_id": "P05",
+          "score": 2.549796,
+          "coverage": 0.333333
+        },
+        {
+          "doc_id": "P02",
+          "score": 1.437638,
+          "coverage": 0.333333
+        }
+      ],
+      "correct": false,
+      "retrieved_gold": true,
+      "answer_exact": false
+    },
+    {
+      "question_id": "Q13",
+      "query": "How much respite can a teammate take annually?",
+      "category": "lexical-gap",
+      "answerable": true,
+      "expected_doc": "P01",
+      "expected_answer": "Employees receive 15 vacation days per year.",
+      "answer": null,
+      "source_doc": null,
+      "abstained": true,
+      "reason": "no lexical evidence",
+      "hits": [],
+      "correct": false,
+      "retrieved_gold": false,
+      "answer_exact": false
+    },
+    {
+      "question_id": "Q14",
+      "query": "What is the company stock option vesting schedule?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_doc": null,
+      "expected_answer": null,
+      "answer": null,
+      "source_doc": null,
+      "abstained": true,
+      "reason": "insufficient lexical evidence",
+      "hits": [
+        {
+          "doc_id": "P09",
+          "score": 1.933305,
+          "coverage": 0.2
+        },
+        {
+          "doc_id": "P04",
+          "score": 1.468771,
+          "coverage": 0.2
+        },
+        {
+          "doc_id": "P07",
+          "score": 1.437638,
+          "coverage": 0.2
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": null,
+      "answer_exact": null
+    },
+    {
+      "question_id": "Q15",
+      "query": "How many dental plan claims are covered?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_doc": null,
+      "expected_answer": null,
+      "answer": null,
+      "source_doc": null,
+      "abstained": true,
+      "reason": "insufficient lexical evidence",
+      "hits": [
+        {
+          "doc_id": "P03",
+          "score": 1.975171,
+          "coverage": 0.25
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": null,
+      "answer_exact": null
+    },
+    {
+      "question_id": "Q16",
+      "query": "What is the password to the payroll account?",
+      "category": "unanswerable",
+      "answerable": false,
+      "expected_doc": null,
+      "expected_answer": null,
+      "answer": null,
+      "source_doc": null,
+      "abstained": true,
+      "reason": "no lexical evidence",
+      "hits": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "answer_exact": null
+    },
+    {
+      "question_id": "Q17",
+      "query": "Is there an employee pet insurance benefit?",
+      "category": "near-domain-unanswerable",
+      "answerable": false,
+      "expected_doc": null,
+      "expected_answer": null,
+      "answer": null,
+      "source_doc": null,
+      "abstained": true,
+      "reason": "insufficient lexical evidence",
+      "hits": [
+        {
+          "doc_id": "P08",
+          "score": 3.428911,
+          "coverage": 0.25
+        },
+        {
+          "doc_id": "P07",
+          "score": 1.933305,
+          "coverage": 0.25
+        }
+      ],
+      "correct": true,
+      "retrieved_gold": null,
+      "answer_exact": null
+    },
+    {
+      "question_id": "Q18",
+      "query": "What happens if I report an expense after 30 days?",
+      "category": "near-domain-unanswerable",
+      "answerable": false,
+      "expected_doc": null,
+      "expected_answer": null,
+      "answer": "Submit expense claims within 30 calendar days of purchase.",
+      "source_doc": "P03",
+      "abstained": false,
+      "reason": "source answer span returned",
+      "hits": [
+        {
+          "doc_id": "P03",
+          "score": 5.294981,
+          "coverage": 0.5
+        },
+        {
+          "doc_id": "P06",
+          "score": 2.112407,
+          "coverage": 0.166667
+        },
+        {
+          "doc_id": "P07",
+          "score": 1.437638,
+          "coverage": 0.166667
+        }
+      ],
+      "correct": false,
+      "retrieved_gold": null,
+      "answer_exact": null
+    }
+  ],
+  "data_quality": {
+    "document_count": 10,
+    "question_count": 18,
+    "answerable_count": 13,
+    "unanswerable_count": 5,
+    "duplicate_document_ids": 0,
+    "duplicate_question_ids": 0,
+    "orphan_gold_references": 0,
+    "invalid_answer_spans": 0
+  }
+}

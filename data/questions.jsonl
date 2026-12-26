@@ -1,0 +1,18 @@
+{"question_id":"Q01","query":"How many vacation days do employees receive?","expected_doc":"P01","expected_answer":"Employees receive 15 vacation days per year.","answerable":true,"category":"direct"}
+{"question_id":"Q02","query":"What is the paid sick leave allowance?","expected_doc":"P02","expected_answer":"Employees receive 8 paid sick days per calendar year.","answerable":true,"category":"direct"}
+{"question_id":"Q03","query":"What is the expense claim filing deadline?","expected_doc":"P03","expected_answer":"Submit expense claims within 30 calendar days of purchase.","answerable":true,"category":"direct"}
+{"question_id":"Q04","query":"How often should hybrid employees attend the office?","expected_doc":"P04","expected_answer":"Hybrid employees must attend the office two days per week.","answerable":true,"category":"direct"}
+{"question_id":"Q05","query":"What is the professional development budget for training courses?","expected_doc":"P05","expected_answer":"The annual professional-development allowance is $600.","answerable":true,"category":"direct"}
+{"question_id":"Q06","query":"Where should I report a suspicious phishing email?","expected_doc":"P06","expected_answer":"Report suspected phishing to the IT service desk immediately.","answerable":true,"category":"direct"}
+{"question_id":"Q07","query":"When does new employee orientation begin?","expected_doc":"P07","expected_answer":"Orientation begins at 9:30 a.m. on the first working day.","answerable":true,"category":"direct"}
+{"question_id":"Q08","query":"How much does the transit subsidy reimburse?","expected_doc":"P08","expected_answer":"The monthly transit benefit reimburses up to $80.","answerable":true,"category":"direct"}
+{"question_id":"Q09","query":"When do I return my company laptop on departure?","expected_doc":"P09","expected_answer":"Return loaned equipment to IT within five working days of departure.","answerable":true,"category":"direct"}
+{"question_id":"Q10","query":"How far ahead can meeting rooms be reserved?","expected_doc":"P10","expected_answer":"Reserve meeting rooms no more than 14 days in advance.","answerable":true,"category":"direct"}
+{"question_id":"Q11","query":"How much time do I have to file purchase receipts?","expected_doc":"P03","expected_answer":"Submit expense claims within 30 calendar days of purchase.","answerable":true,"category":"paraphrase"}
+{"question_id":"Q12","query":"What is the allowance for buses and commuting?","expected_doc":"P08","expected_answer":"The monthly transit benefit reimburses up to $80.","answerable":true,"category":"paraphrase"}
+{"question_id":"Q13","query":"How much respite can a teammate take annually?","expected_doc":"P01","expected_answer":"Employees receive 15 vacation days per year.","answerable":true,"category":"lexical-gap"}
+{"question_id":"Q14","query":"What is the company stock option vesting schedule?","expected_doc":null,"expected_answer":null,"answerable":false,"category":"unanswerable"}
+{"question_id":"Q15","query":"How many dental plan claims are covered?","expected_doc":null,"expected_answer":null,"answerable":false,"category":"unanswerable"}
+{"question_id":"Q16","query":"What is the password to the payroll account?","expected_doc":null,"expected_answer":null,"answerable":false,"category":"unanswerable"}
+{"question_id":"Q17","query":"Is there an employee pet insurance benefit?","expected_doc":null,"expected_answer":null,"answerable":false,"category":"near-domain-unanswerable"}
+{"question_id":"Q18","query":"What happens if I report an expense after 30 days?","expected_doc":null,"expected_answer":null,"answerable":false,"category":"near-domain-unanswerable"}
