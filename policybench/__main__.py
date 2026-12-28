@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sqlite3
 from pathlib import Path
 from .ingest import DataValidationError, load_database
@@ -46,8 +47,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-margin", type=float, default=0.3)
     parser.add_argument("--top-k", type=int, default=3)
     args = parser.parse_args(argv)
-    if args.top_k < 1 or args.min_score < 0 or not 0 <= args.min_coverage <= 1 or args.min_margin < 0:
+    thresholds = (args.min_score, args.min_coverage, args.min_margin)
+    if (not all(math.isfinite(value) for value in thresholds) or args.top_k < 1
+            or args.min_score < 0 or not 0 <= args.min_coverage <= 1 or args.min_margin < 0):
         parser.error("invalid retrieval thresholds")
+    paths = (args.docs, args.questions, args.db, args.out, args.out.with_suffix(".md"))
+    if len({path.resolve() for path in paths}) != len(paths):
+        parser.error("input, database, and report paths must be distinct")
     try:
         args.db.parent.mkdir(parents=True, exist_ok=True)
         with sqlite3.connect(args.db) as con:

@@ -112,6 +112,30 @@ class EvaluationTests(unittest.TestCase):
     def test_denominator_zero(self):
         self.assertIsNone(ratio(0, 0))
 
+    def test_entrypoint_rejects_path_collisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            report = folder / "report.json"
+            for extra in (["--out", str(folder / "report.md")],
+                          ["--db", str(report), "--out", str(report)],
+                          ["--docs", str(report), "--out", str(report)]):
+                with self.subTest(extra=extra):
+                    run = subprocess.run([sys.executable, "-m", "policybench",
+                                          "--db", str(folder / "db.sqlite"), *extra],
+                                         cwd=ROOT, capture_output=True, text=True)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertIn("paths must be distinct", run.stderr)
+                    self.assertFalse(any(folder.iterdir()))
+
+    def test_entrypoint_rejects_nonfinite_thresholds(self):
+        for option in ("--min-score", "--min-margin", "--min-coverage"):
+            for value in ("nan", "inf"):
+                with self.subTest(option=option, value=value):
+                    run = subprocess.run([sys.executable, "-m", "policybench", option, value],
+                                         cwd=ROOT, capture_output=True, text=True)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertIn("invalid retrieval thresholds", run.stderr)
+
     def test_entrypoint(self):
         with tempfile.TemporaryDirectory() as tmp:
             db = Path(tmp) / "run.sqlite"
