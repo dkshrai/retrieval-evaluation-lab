@@ -48,7 +48,13 @@ class Retriever:
     def __init__(self, documents: list[Document], k1: float = 1.5, b: float = 0.75):
         if not documents:
             raise ValueError("retrieval corpus must not be empty")
+        if not math.isfinite(k1) or k1 < 0:
+            raise ValueError("k1 must be finite and nonnegative")
+        if not math.isfinite(b) or not 0 <= b <= 1:
+            raise ValueError("b must be finite and between 0 and 1")
         self.documents = {d.doc_id: d for d in documents}
+        if len(self.documents) != len(documents):
+            raise ValueError("retrieval corpus must have unique document IDs")
         self.k1, self.b = k1, b
         self.freq = {d.doc_id: Counter(tokens(d.title + " " + d.text)) for d in documents}
         self.length = {doc_id: sum(freq.values()) for doc_id, freq in self.freq.items()}
